@@ -1,22 +1,20 @@
-
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { Lock, User, ChevronLeft, Crown } from 'lucide-react';
+import { useAppContext } from '../context/AppContext';
 
-interface LoginPageProps {
-  onLogin: () => void;
-}
-
-const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
+const LoginPage: React.FC = () => {
+  const { handleLogin } = useAppContext();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (username === 'admin' && password === 'admin') {
-      onLogin();
-      navigate('/admin');
+      handleLogin();
+      router.push('/admin');
     } else {
       alert('Credenciais incorretas. Use admin / admin.');
     }
@@ -30,25 +28,41 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
       </div>
 
       <div className="w-full max-w-md bg-white rounded-[3rem] shadow-2xl p-8 sm:p-12 border-4 border-purple-50 relative">
-        <Link to="/" className="inline-flex items-center gap-2 text-slate-400 hover:text-purple-600 transition-colors mb-8 font-bold text-xs uppercase tracking-widest group">
-          <ChevronLeft size={16} className="group-hover:-translate-x-1 transition-transform" /> Início
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-slate-400 hover:text-purple-600 transition-colors mb-8 font-bold text-xs uppercase tracking-widest group"
+        >
+          <ChevronLeft
+            size={16}
+            className="group-hover:-translate-x-1 transition-transform"
+          />{' '}
+          Início
         </Link>
-        
+
         <div className="text-center mb-10">
           <div className="w-20 h-20 bg-purple-900 text-gold rounded-[2rem] flex items-center justify-center mx-auto mb-6 shadow-xl shadow-purple-100">
             <Crown size={40} />
           </div>
-          <h2 className="text-3xl font-black text-purple-950 tracking-tighter uppercase">Painel Studio</h2>
-          <p className="text-slate-500 mt-2 font-medium">Gestão Profissional Vitória Trigueira</p>
+          <h2 className="text-3xl font-black text-purple-950 tracking-tighter uppercase">
+            Painel Studio
+          </h2>
+          <p className="text-slate-500 mt-2 font-medium">
+            Gestão Profissional Vitória Trigueira
+          </p>
         </div>
-        
+
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-2">
-            <label className="text-[10px] font-black text-purple-300 uppercase tracking-widest ml-1">Usuário</label>
+            <label className="text-[10px] font-black text-purple-300 uppercase tracking-widest ml-1">
+              Usuário
+            </label>
             <div className="relative">
-              <User className="absolute left-5 top-1/2 -translate-y-1/2 text-purple-200" size={20} />
-              <input 
-                type="text" 
+              <User
+                className="absolute left-5 top-1/2 -translate-y-1/2 text-purple-200"
+                size={20}
+              />
+              <input
+                type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="admin"
@@ -59,11 +73,16 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
           </div>
 
           <div className="space-y-2">
-            <label className="text-[10px] font-black text-purple-300 uppercase tracking-widest ml-1">Senha</label>
+            <label className="text-[10px] font-black text-purple-300 uppercase tracking-widest ml-1">
+              Senha
+            </label>
             <div className="relative">
-              <Lock className="absolute left-5 top-1/2 -translate-y-1/2 text-purple-200" size={20} />
-              <input 
-                type="password" 
+              <Lock
+                className="absolute left-5 top-1/2 -translate-y-1/2 text-purple-200"
+                size={20}
+              />
+              <input
+                type="password"
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -73,7 +92,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
             </div>
           </div>
 
-          <button 
+          <button
             type="submit"
             className="w-full bg-purple-900 text-gold py-5 rounded-2xl font-black text-lg hover:bg-purple-800 transition-all shadow-xl shadow-purple-100 active:scale-95 mt-4 uppercase tracking-widest"
           >
